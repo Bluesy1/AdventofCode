@@ -97,7 +97,7 @@ pub fn main() !void {
     printDuration(end2 - start);
 }
 
-test "day1 part1 example" {
+test "day1 example" {
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     defer _ = gpa.deinit();
     const allocator = gpa.allocator();
@@ -106,9 +106,10 @@ test "day1 part1 example" {
     defer allocator.free(input);
     const result = try part1(input);
     try std.testing.expectEqual(3, result);
+    try std.testing.expectEqual(6, try part2(input));
 }
 
-test "day1 part1 actual" {
+test "day1 actual" {
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
     defer _ = gpa.deinit();
     const allocator = gpa.allocator();
