@@ -5,16 +5,16 @@ _default:
 
 # error out if this isn't being run in a venv
 _require-venv:
-    #!/usr/bin/env python
+    #!/usr/bin/env -S uv run --script
     import sys
     sys.exit(sys.prefix == sys.base_prefix)
 
 # install dev deps
 @install: _require-venv
   # extra flags make this ~ as fast as I want
-  pip install -r requirements.txt --quiet --disable-pip-version-check
+  uv pip install -U -r requirements.txt --quiet
 
-# run linting and typecheking over the solutions
+# run linting and typechecking over the solutions
 @lint: _require-venv install
   ruff check --quiet
   ruff format --check --quiet
