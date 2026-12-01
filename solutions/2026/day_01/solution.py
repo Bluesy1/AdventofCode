@@ -1,8 +1,8 @@
 # puzzle prompt: https://adventofcode.com/2026/day/1
+import math
 
 from ...base import IntSplitSolution, answer
 from ...utils.tools import *
-
 
 
 class Solution(IntSplitSolution):
@@ -25,9 +25,7 @@ class Solution(IntSplitSolution):
     @answer((485695285, 104035328))
     def solve(self) -> tuple[int, int]:
         counter = Counter(self.input)
-        first, second, third = counter.most_common(3)
-        part1 =  first[0] * second[0] * third[0]
+        top3 = counter.most_common(3)
         reverse_counter = Counter({k: -v for k, v in counter.items()})
-        first, second, third = reverse_counter.most_common(3)
-        part2 = first[0] * second[0] * third[0]
-        return part1, part2
+        bottom3 = reverse_counter.most_common(3)
+        return math.prod(x[0] for x in top3), math.prod(x[0] for x in bottom3)
