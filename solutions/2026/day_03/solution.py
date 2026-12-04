@@ -13,12 +13,12 @@ class Solution(StrSplitSolution):
     @answer(349)
     def part_1(self) -> int:
         width = len(self.input[0])
-        grid = {
-            complex(i, j): c == '#'
+        trees = {
+            complex(i, j)
             for i, row in enumerate(self.input)
             for j, c in enumerate(row)
+            if c == '#'
         }
-        trees = {i for i, v in grid.items() if v}
         square_count = 0
         for idx in trees:
             for k in range(1, width):
@@ -34,12 +34,12 @@ class Solution(StrSplitSolution):
     @answer(1862)
     def part_2(self) -> int:
         width = len(self.input[0])
-        grid = {
-            complex(i, j): c == '#'
+        trees = {
+            complex(i, j)
             for i, row in enumerate(self.input)
             for j, c in enumerate(row)
+            if c == '#'
         }
-        trees = {i for i, v in grid.items() if v}
         squares = set()
         for idx in trees:
             for a, b in itertools.product(range(width), repeat=2):
