@@ -33,3 +33,4 @@ git-filter-repo
 .email
 
 **/*.pyc
+**/_input.py
