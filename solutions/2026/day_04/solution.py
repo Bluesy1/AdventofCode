@@ -14,7 +14,7 @@ class Solution(StrSplitSolution):
             for i in range(1, len(line)+1):
                 init = [x for x in line[:i]]
                 good = True
-                for j in range(len(line)):
+                for j in range(i, len(line)):
                     if init[j % i] == '?':
                         init[j % i] = line[j]
                     if init[j % i] != line[j] and line[j] != '?':
@@ -31,7 +31,7 @@ class Solution(StrSplitSolution):
         for i in range(1, len(line)+1):
             init = [x for x in line[:i]]
             good = True
-            for j in range(len(line)):
+            for j in range(i, len(line)):
                 if init[j % i] == '?':
                     init[j % i] = line[j]
                 if init[j % i] != line[j] and line[j] != '?':
